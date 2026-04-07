@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental: A Era das Navegações</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Permanent+Marker&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+
+        .marker-font {
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        .input-blank {
+            border-bottom: 2px dashed #94a3b8;
+            background: #ffffff;
+            text-align: center;
+            padding: 2px 4px;
+            color: #2563eb;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.2s;
+            border-radius: 4px;
+            margin: 0 2px;
+            font-size: 0.9rem;
+        }
+
+        .input-blank:focus {
+            border-bottom-style: solid;
+            border-bottom-color: #2563eb;
+            background: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .input-blank::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+            font-size: 0.7rem;
+            font-style: italic;
+        }
+
+        /* Estilos de Impressão */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white; padding: 0; }
+            .print-container { 
+                box-shadow: none !important; 
+                border: none !important; 
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            #step-map { padding: 0 !important; }
+        }
+
+        /* Estilização do Mapa Mental */
+        .node-center {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+
+        .branch {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* Cores Temáticas */
+        .theme-economy { border-color: #3b82f6; background-color: #eff6ff; }
+        .theme-politics { border-color: #10b981; background-color: #ecfdf5; }
+        .theme-geography { border-color: #6366f1; background-color: #eef2ff; }
+        .theme-tech { border-color: #f59e0b; background-color: #fffbeb; }
+        .theme-life { border-color: #ef4444; background-color: #fef2f2; }
+        .theme-society { border-color: #64748b; background-color: #f8fafc; }
+
+        .filled-text {
+            color: #1e3a8a;
+            font-weight: 800;
+            border-bottom: 1px solid #bfdbfe;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto bg-white shadow-2xl rounded-[2.5rem] overflow-hidden print-container">
+        
+        <!-- CABEÇALHO DA ATIVIDADE -->
+        <div class="bg-slate-900 p-12 text-white no-print text-center relative overflow-hidden">
+            <h1 class="text-5xl font-black tracking-tighter mb-4 relative z-10">MISSÃO: EXPANSÃO MARÍTIMA</h1>
+            <p class="text-slate-400 text-xl max-w-2xl mx-auto relative z-10 font-light">
+                O Mar foi o palco da maior aventura humana. <br>
+                <span class="text-blue-400 font-bold italic underline">Encontre os 50 termos</span> na sua apostila para desbloquear o Mapa Mental.
+            </p>
+        </div>
+
+        <!-- ETAPA 1: PREENCHIMENTO -->
+        <div id="step-fill" class="p-8 md:p-16 space-y-12 no-print">
+            
+            <!-- Contexto Econômico -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-4xl">💰</span>
+                    <h2 class="text-2xl font-extrabold text-blue-900">Economia e Monopólio</h2>
+                </div>
+                <p class="leading-relaxed text-slate-700 text-lg bg-blue-50/50 p-6 rounded-2xl border border-blue-100 text-justify">
+                    O renascimento comercial europeu iniciou-se no século <input type="text" id="c1" class="input-blank w-12" placeholder="Séc?">. Duas cidades italianas eram as donas do mercado: <input type="text" id="c2" class="input-blank w-28" placeholder="Cidade IT 1"> e <input type="text" id="c3" class="input-blank w-28" placeholder="Cidade IT 2">. Elas controlavam o Mar <input type="text" id="c4" class="input-blank w-36" placeholder="Qual mar?"> e vendiam produtos de luxo como perfumes e <input type="text" id="c5" class="input-blank w-32" placeholder="Material têxtil">. As especiarias eram variadas: <input type="text" id="c6" class="input-blank w-24" placeholder="Tempero P">, cravo, <input type="text" id="c7" class="input-blank w-24" placeholder="Tempero G">, noz-moscada, cominho, <input type="text" id="c8" class="input-blank w-24" placeholder="Tempero A">, canela, ruibarbo e o <input type="text" id="c9" class="input-blank w-28" placeholder="Tipo de madeira">. Para fugir disso, Portugal precisava de <input type="text" id="c10" class="input-blank w-48" placeholder="Nova estratégia">.
+                </p>
+            </div>
+
+            <!-- Política -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-4xl">👑</span>
+                    <h2 class="text-2xl font-extrabold text-emerald-900">Estado e Poder</h2>
+                </div>
+                <p class="leading-relaxed text-slate-700 text-lg bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100 text-justify">
+                    Portugal definiu fronteiras no século <input type="text" id="c11" class="input-blank w-12" placeholder="Séc?">. Com o fim do <input type="text" id="c12" class="input-blank w-32" placeholder="Regime social">, os reis ficaram fortes. O Rei <input type="text" id="c13" class="input-blank w-40" placeholder="Nome do Monarca"> unificou o reino. Funcionários reais cobravam <input type="text" id="c14" class="input-blank w-28" placeholder="O que recolhiam?"> e a justiça era feita por <input type="text" id="c15" class="input-blank w-36" placeholder="Forma da lei">. Portugal fica de frente para o <input type="text" id="c16" class="input-blank w-32" placeholder="Oceano ocidental"> e os ventos <input type="text" id="c17" class="input-blank w-24" placeholder="Nome dos ventos"> ajudavam a ir para o <input type="text" id="c18" class="input-blank w-24" placeholder="Ponto cardeal">. A dinastia liderava uma <input type="text" id="c19" class="input-blank w-36" placeholder="Regime de governo"> estável.
+                </p>
+            </div>
+
+            <!-- Tecnologia -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-4xl">🔭</span>
+                    <h2 class="text-2xl font-extrabold text-amber-900">Ciência e Mar</h2>
+                </div>
+                <p class="leading-relaxed text-slate-700 text-lg bg-amber-50/50 p-6 rounded-2xl border border-amber-100 text-justify">
+                    A mão de obra era de jovens e até <input type="text" id="c20" class="input-blank w-32" placeholder="Grupo penalizado">. Grupos como os <input type="text" id="c21" class="input-blank w-28" placeholder="Etnia 1"> e <input type="text" id="c22" class="input-blank w-28" placeholder="Etnia 2"> ajudaram na Matemática e na <input type="text" id="c23" class="input-blank w-40" placeholder="Ciência dos mapas">. Criaram a <input type="text" id="c24" class="input-blank w-28" placeholder="A embarcação"> com velas <input type="text" id="c25" class="input-blank w-32" placeholder="Geometria da vela">. Usavam a <input type="text" id="c26" class="input-blank w-28" placeholder="Instrumento magnético"> e o <input type="text" id="c27" class="input-blank w-28" placeholder="Instrumento astral">. O objetivo era o <input type="text" id="c28" class="input-blank w-36" placeholder="Metal de onde?"> e rotas com o <input type="text" id="c29" class="input-blank w-32" placeholder="Continente alvo">, chegando à <input type="text" id="c30" class="input-blank w-20" placeholder="Região alvo">.
+                </p>
+            </div>
+
+            <!-- Perigos -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-4xl">⚓</span>
+                    <h2 class="text-2xl font-extrabold text-red-900">A Vida no Mar</h2>
+                </div>
+                <p class="leading-relaxed text-slate-700 text-lg bg-red-50/50 p-6 rounded-2xl border border-red-100 text-justify">
+                    Não havia <input type="text" id="c31" class="input-blank w-24" placeholder="Líquido vital"> para limpeza e ninguém tomava <input type="text" id="c32" class="input-blank w-24" placeholder="Higiene básica">. Tinham muitos <input type="text" id="c33" class="input-blank w-24" placeholder="Parasita 1">, pulgas e <input type="text" id="c34" class="input-blank w-28" placeholder="Parasita 2">. A comida nos porões <input type="text" id="c35" class="input-blank w-28" placeholder="Estado da comida">. Os <input type="text" id="c36" class="input-blank w-36" placeholder="Elite da nau"> comiam bem, mas os <input type="text" id="c37" class="input-blank w-40" placeholder="Base da tripulação"> adoeciam. O medo do mar <input type="text" id="c38" class="input-blank w-44" placeholder="Status do mar"> era grande, com seres <input type="text" id="c39" class="input-blank w-32" placeholder="Fictícios">. Tempestades eram <input type="text" id="c40" class="input-blank w-44" placeholder="Visão teológica">. Um mapa de <input type="text" id="c41" class="input-blank w-16" placeholder="Ano do mapa"> mostrava isso. Em <input type="text" id="c42" class="input-blank w-16" placeholder="Ano desastre">, a nau <input type="text" id="c43" class="input-blank w-36" placeholder="Nome da nau"> afundou na Terra dos <input type="text" id="c44" class="input-blank w-24" placeholder="Local geográfico">.
+                </p>
+            </div>
+
+            <!-- Extras -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-4xl">🌍</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Curiosidades e Descobertas</h2>
+                </div>
+                <p class="leading-relaxed text-slate-700 text-lg bg-slate-100 p-6 rounded-2xl border border-slate-200 text-justify">
+                    A maioria do povo vivia da <input type="text" id="c45" class="input-blank w-36" placeholder="Setor de trabalho">. Faltavam <input type="text" id="c46" class="input-blank w-36" placeholder="Abrigo de barcos"> naturais na costa. Poucos comiam <input type="text" id="c47" class="input-blank w-28" placeholder="Alimento marinho">. Havia preconceito com os <input type="text" id="c48" class="input-blank w-28" placeholder="Grupo étnico">, dizendo que eles <input type="text" id="c49" class="input-blank w-44" placeholder="Ação malévola"> as fontes. Mas os exploradores cruzaram o Atlântico, o <input type="text" id="c50" class="input-blank w-32" placeholder="Outro oceano"> e o Índico.
+                </p>
+            </div>
+
+            <div class="text-center pt-8">
+                <button onclick="generateMap()" class="bg-blue-600 hover:bg-blue-800 text-white font-black py-6 px-16 rounded-full shadow-2xl transition-all transform hover:scale-110 active:scale-95 text-2xl">
+                    DESBLOQUEAR MAPA MENTAL 🗺️
+                </button>
+            </div>
+        </div>
+
+        <!-- ETAPA 2: MAPA MENTAL DIDÁTICO -->
+        <div id="step-map" class="hidden p-8 md:p-16 bg-white min-h-screen">
+            
+            <div class="flex flex-col items-center">
+                <!-- NÓDULO CENTRAL -->
+                <div class="node-center text-white px-10 py-8 rounded-[3rem] text-center mb-16 relative z-20 border-8 border-white">
+                    <span class="text-xs uppercase font-bold tracking-[0.3em] opacity-80">Grande Síntese</span>
+                    <h2 class="text-4xl md:text-5xl font-black marker-font uppercase">GRANDES NAVEGAÇÕES</h2>
+                </div>
+
+                <!-- RAMIFICAÇÕES RADIAIS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+                    
+                    <!-- Ramo 1: Causas Econômicas -->
+                    <div class="branch theme-economy border-l-8 p-6 rounded-2xl shadow-sm">
+                        <h3 class="text-blue-700 font-black mb-3 flex items-center gap-2">
+                            <span class="text-2xl">📈</span> ECONOMIA
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <p>Renascimento no século <span id="m1" class="filled-text"></span>.</p>
+                            <p>Monopólio de <span id="m2" class="filled-text"></span> e <span id="m3" class="filled-text"></span> no Mar <span id="m4" class="filled-text"></span>.</p>
+                            <p>Produtos: <span id="m5" class="filled-text"></span> e Especiarias (<span id="m6" class="filled-text"></span>, <span id="m7" class="filled-text"></span>, <span id="m8" class="filled-text"></span>, <span id="m9" class="filled-text"></span>).</p>
+                            <p>Necessidade de <span id="m10" class="filled-text"></span>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ramo 2: O Estado Ibérico -->
+                    <div class="branch theme-politics border-l-8 p-6 rounded-2xl shadow-sm">
+                        <h3 class="text-emerald-700 font-black mb-3 flex items-center gap-2">
+                            <span class="text-2xl">🏰</span> O ESTADO
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <p>Fronteiras (Séc. <span id="m11" class="filled-text"></span>) e fim do <span id="m12" class="filled-text"></span>.</p>
+                            <p>Rei Unificador: <span id="m13" class="filled-text"></span>.</p>
+                            <p>Burocracia: <span id="m14" class="filled-text"></span> e <span id="m15" class="filled-text"></span>.</p>
+                            <p>Política: <span id="m19" class="filled-text"></span> estável.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ramo 3: Geografia e Mar -->
+                    <div class="branch theme-geography border-l-8 p-6 rounded-2xl shadow-sm">
+                        <h3 class="text-indigo-700 font-black mb-3 flex items-center gap-2">
+                            <span class="text-2xl">🗺️</span> GEOGRAFIA
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <p>Oceano <span id="m16" class="filled-text"></span> (e outros: <span id="m50" class="filled-text"></span>).</p>
+                            <p>Propulsão: Ventos <span id="m17" class="filled-text"></span> rumo ao <span id="m18" class="filled-text"></span>.</p>
+                            <p>Limites: Poucos <span id="m46" class="filled-text"></span> naturais na costa.</p>
+                            <p>Alimentação Interna: <span id="m45" class="filled-text"></span> agrícola.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ramo 4: Tecnologia -->
+                    <div class="branch theme-tech border-l-8 p-6 rounded-2xl shadow-sm">
+                        <h3 class="text-amber-700 font-black mb-3 flex items-center gap-2">
+                            <span class="text-2xl">🔧</span> TECNOLOGIA
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <p>Mentores: <span id="m21" class="filled-text"></span> e <span id="m22" class="filled-text"></span>.</p>
+                            <p>Ciência: Matemática e <span id="m23" class="filled-text"></span>.</p>
+                            <p>Embarcação: <span id="m24" class="filled-text"></span> (velas <span id="m25" class="filled-text"></span>).</p>
+                            <p>Instrumentos: <span id="m26" class="filled-text"></span> e <span id="m27" class="filled-text"></span>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ramo 5: A Vida e o Medo -->
+                    <div class="branch theme-life border-l-8 p-6 rounded-2xl shadow-sm">
+                        <h3 class="text-red-700 font-black mb-3 flex items-center gap-2">
+                            <span class="text-2xl">💀</span> REALIDADE
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <p>Higiene: Sem <span id="m32" class="filled-text"></span> e má <span id="m31" class="filled-text"></span>.</p>
+                            <p>Pragas: <span id="m33" class="filled-text"></span> e <span id="m34" class="filled-text"></span>.</p>
+                            <p>Naufrágio: Nau <span id="m43" class="filled-text"></span> (em <span id="m42" class="filled-text"></span>).</p>
+                            <p>Visão: Mar <span id="m38" class="filled-text"></span> e <span id="m40" class="filled-text"></span> divina.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ramo 6: Metas e Sociedade -->
+                    <div class="branch theme-society border-l-8 p-6 rounded-2xl shadow-sm">
+                        <h3 class="text-slate-700 font-black mb-3 flex items-center gap-2">
+                            <span class="text-2xl">👥</span> SOCIEDADE
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <p>Objetivos: <span id="m28" class="filled-text"></span> e comércio no <span id="m29" class="filled-text"></span> (<span id="m30" class="filled-text"></span>).</p>
+                            <p>Hierarquia: <span id="m36" class="filled-text"></span> vs <span id="m37" class="filled-text"></span>.</p>
+                            <p>Atores: Aventureiros e <span id="m20" class="filled-text"></span>.</p>
+                            <p>Preconceito: Contra os <span id="m48" class="filled-text"></span> (<span id="m49" class="filled-text"></span> as fontes).</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BOTÕES DE AÇÃO -->
+            <div class="flex justify-center gap-6 mt-16 no-print">
+                <button onclick="window.print()" class="bg-slate-900 hover:bg-black text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all">
+                    🖨️ IMPRIMIR MEU MAPA MENTAL
+                </button>
+                <button onclick="location.reload()" class="bg-slate-100 text-slate-500 font-bold py-4 px-12 rounded-2xl border border-slate-300">
+                    🔄 REFAZER DESAFIO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateMap() {
+            const totalFields = 50;
+            let filledCount = 0;
+
+            for(let i=1; i<=totalFields; i++) {
+                const inputVal = document.getElementById('c' + i).value.trim();
+                const mapDisplay = document.getElementById('m' + i);
+                
+                if (mapDisplay) {
+                    mapDisplay.innerText = inputVal || "[Vazio]";
+                    if(inputVal) mapDisplay.classList.add('text-indigo-600');
+                }
+                
+                if (inputVal) filledCount++;
+            }
+
+            if(filledCount < totalFields) {
+                if(!confirm(`Atenção: ${totalFields - filledCount} campos não foram preenchidos. Gerar o mapa mesmo assim?`)) {
+                    return;
+                }
+            }
+
+            // Transição
+            const fillStep = document.getElementById('step-fill');
+            const mapStep = document.getElementById('step-map');
+
+            fillStep.style.opacity = '0';
+            setTimeout(() => {
+                fillStep.classList.add('hidden');
+                mapStep.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+    </script>
+</body>
+</html>
